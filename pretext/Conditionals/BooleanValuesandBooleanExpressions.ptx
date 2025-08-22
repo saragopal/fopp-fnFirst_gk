@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<section xml:id="conditionals_boolean-values-and-boolean-expressions">
-  <title>Boolean Values and Boolean Expressions</title>
+<section xml:id="conditionals_datatype_boolean">
+  <title>Data Type - Boolean</title>
   <p>The Python type for storing true and false values is called <c>bool</c>. That is, a <c>bool</c> variable stores True or False, just as a <c>float</c> variable stores a number and a <c>str</c> variable stores text. The Bool type is named after the British mathematician, George Boole. George Boole created <em>Boolean
                 Algebra</em>, which is the basis of all modern computer arithmetic.</p>
   <p>There are only two <term>boolean values</term>.  They are <c>True</c> and <c>False</c>.  Capitalization

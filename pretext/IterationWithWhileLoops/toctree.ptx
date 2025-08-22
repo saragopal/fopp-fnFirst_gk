@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en-US">
+    <title>Iteration with While-Loops</title>
+        <introduction>
+        <p>Last updated <today />.</p>
+        </introduction>
+
+    <xi:include href='./intro-indefiniteiteration.ptx' />
+    <xi:include href='./InterpretingWhileStatements.ptx' />
+    <xi:include href='./WritingWhileStatements.ptx' />
+    <xi:include href='./listenerLoop.ptx' />
+    <!-- <xi:include href='./RandomlyWalkingTurtles.ptx' /> -->
+    <xi:include href='./BreakandContinue.ptx' />
+    <xi:include href='./WPInfiniteLoops.ptx' />
+    <xi:include href='./Exercises.ptx' />
+    <xi:include href='./ChapterAssessment.ptx' />
+</chapter>

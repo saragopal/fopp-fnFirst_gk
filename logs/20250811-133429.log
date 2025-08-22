@@ -1,0 +1,36 @@
+WARNING : Project's CLI version could not be detected from `requirements.txt`.
+WARNING : Try `pretext init --refresh` to produce a compatible file.
+INFO    : Building target web
+ERROR   : XInclude Error caused build to fail:
+ERROR   : file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:7:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:9:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!----
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:11:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:13:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!--------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:15:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!----------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:17:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:19:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!--------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:21:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!----------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:23:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!------------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:25:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!--------------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:27:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!----------------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:29:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!------------------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:41:31:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!--------------------------
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx:145:5:FATAL:PARSER:ERR_HYPHEN_IN_COMMENT: Double hyphen within comment: <!----------------------------->
+  
+  
+  
+  
+  
+  
+  
+
+file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/toctree.ptx:9:0:ERROR:XINCLUDE:XINCLUDE_NO_FALLBACK: could not load file:/C:/Users/sgopalk/OneDrive%20-%20George%20Mason%20University%20-%20O365%20Production/OER/fopp-fnFirst_gk/pretext/IterationWithWhileLoops/ThewhileStatement.ptx, and no fallback was found
+CRITICAL: XML syntax for source file is invalid
+INFO    : ------------------------
+CRITICAL: Failed to build.  Exiting...
+INFO    : 
+----------------------------------------------------
+INFO    : While running pretext, the following errors occurred:
+
+INFO    : (see log messages above or in the 'logs' folder for more information)
+INFO    : ----------------------------------------------------

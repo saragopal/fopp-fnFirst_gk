@@ -5,7 +5,7 @@
         <p>Last updated <today />.</p>
         </introduction>
     <xi:include href='./intro-Conditionals.ptx' />
-    <xi:include href='./BooleanValuesandBooleanExpressions.ptx' />
+    <xi:include href='./BooleanDataType.ptx' />
     <xi:include href='./Logicaloperators.ptx' />
     <xi:include href='./Theinandnotinoperators.ptx' />
     <xi:include href='./PrecedenceofOperators.ptx' />

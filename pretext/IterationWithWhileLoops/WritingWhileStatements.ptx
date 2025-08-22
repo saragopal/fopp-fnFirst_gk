@@ -1,0 +1,347 @@
+<?xml version="1.0"?>
+<section xml:id="more-about-iterationWriting-while-statements">
+  <title>Writing <c>while</c> Statements</title>
+
+<p>In the previous section, we looked at the parts of a <c>while</c> loop and how it works. However, as you have already 
+  experienced with other kinds of programming statements, <em>writing</em> the code to implement a task is very different 
+  from <em>reading</em> code that implements a task. Specifically, writing code is more difficult. This section provides
+some tools or <em>scaffolding</em> to help you think about how to write the code for a <c>while</c> loop yourself.</p>
+
+<p>Run the code below a few times so that you understand what it is doing.</p>
+  <program xml:id="ac6_3_1" interactive="activecode" language="python">
+    <input>
+the_top = int(input("What is the top value?"))
+base = 1
+while (base &lt;= the_top):
+    sqr = base * base
+    print("The square of", base, "is", sqr)
+    base = base + 1
+
+print("All done")
+      
+    </input> 
+  </program>
+<p>(0) Identify the <term>control variable</term> in the program above. The control variable is the 
+variable whose value determines if we execute the code body of the <c>while</c> loop. A hint is to look 
+for a variable that <em>changes</em> inside the body of the loop.</p>
+<p>(1) What and where is the control variable being <term>initialized </term>(given a starting value). What is the starting value and why 
+  this particular value?
+</p>
+<p>(2) Identify the <term>Boolean test</term> that determines if the loop body is executed. What question is 
+being asked that will probably be "True" a few times and eventually become "False"?</p>
+<p>(3) Identify where and how the control variable is being <term>modified</term> (changed, updated). If this line of code did not 
+  exist, the lop could repeat forever. How does this modification help terminate the loop at the right time?
+</p>
+
+<p>ANSWERS: (0) <c>base</c> is the control variable. (1) Line #2 intitializes the control variable <c>base</c> to 1. (2) The value 
+  of <c>base</c> is repeatedly compared <c>the_top</c>. While this condition is the loop body executes. (3) On line 6, the control
+  variable is incremented by 1. Eventually, <c>base</c> will be greater than <c>the_top</c> and this is when the loop will stop.
+</p>
+
+<p>Again, run the code below a few times so that you understand what it is doing.</p>
+  <program xml:id="ac6_3_2" interactive="activecode" language="python">
+    <input>
+age = int(input("How old are you?"))
+while ((age &lt; 0) or (age &gt; 120)) :
+    print("Impossible!")
+    age = int(input("Please tell me your *real* age?"))
+
+print("Thank you. I see that you are", age, "years old.")
+    
+    </input> 
+  </program>
+  
+<p>In this program, the four components of a <c>while</c> loop can be identified as follows:</p>
+<p><term>(0) Control Variable</term>: <c>age</c> is the control variable.</p>  
+<p><term>(1) Initialize</term> the control variable: This occurs on line 1. Although the variable is not set to a 
+  constant, it gets a value before the <c>while</c> statement.</p>
+<p><term>(2) Control</term>: The Boolean expression after the key word <c>while</c> on line 2 checks to see if the number entered
+by the user is between 0 and 120. If the user's number is not in this range, the loop executes, asking the user
+for a number in a realistic (?) range for a person's age</p>
+<p><term>(3) Modify</term> the control variable: On line 4, the user is asked for another number. The value entered is
+assigned to the control variable <c>age</c>. In this way, the control variable is getting a new value and potentially exiting the loop.</p>  
+  
+<note><p>In the "How old are you?" loop example, the program cannot know how many times the while-loop will execute. This is a different
+  kind of loop than the other examples, when there is a predictable number of iterations. We will come back to this distinction later.
+</p></note>  
+
+
+  <!-- =================================================== 
+<p> ==============================================================
+  =================================================================
+</p>  
+  
+<p>We can use the <c>while</c> loop to create any type of iteration we wish. If there is a repeated action or series of steps,
+  we can use a loop to repeat the action. To generate the individual numbers that get added to the sum, we will create a 
+  variable called <c>next_val</c> and initialize it to 1, the first number in the summation. Every iteration will add 
+  <c>next_val</c> to the running total until all the values have been used. In order to control the iteration, we must create a 
+  Boolean expression that evaluates to <c>True</c> as long as we want to keep adding values to our running total. In this case, 
+  as long as <c>next_val</c> is less than or equal to the bound, we should keep going.</p>
+  <p>Here is a program that includes a function called summation() that uses a <c>while</c> statement.</p>
+  <program xml:id="ac6_2_1a" interactive="activecode" language="python">
+    <input>
+def sum_to(max_val):
+    """ Return the sum of 1+2+3 ... n """
+
+    the_sum  = 0
+    next_val = 1
+    while (next_val &lt;= max_val):
+        the_sum = the_sum + next_val
+        next_val = next_val + 1
+    return the_sum
+
+print(sum_to(4))
+
+print(sum_to(1000))
+        </input>
+  </program>
+  <p>You can almost read the <c>while</c> statement as if it were in natural language. It means, while <c>next_val</c> is less
+            than or equal to <c>max_val</c>, continue executing the body of the loop. Within the body, each time, update <c>the_sum</c>
+            using the accumulator pattern and increment <c>next_val</c>. After the body of the loop, we go back up to the condition
+            of the <c>while</c> and reevaluate it. When <c>next_val</c> becomes greater than <c>max_val</c>, the condition fails and flow
+            of control continues to the <c>return</c> statement.</p>
+  <p>The same program in codelens will allow you to observe the flow of execution.</p>
+  <program xml:id="clens6_2_1a" interactive="codelens" language="python">
+    <input>
+def sum_to(max_val):
+    """ Return the sum of 1+2+3 ... n """
+
+    the_sum  = 0
+    next_val = 1
+    while (next_val &lt;= max_val):
+        the_sum = the_sum + next_val
+        next_val = next_val + 1
+    return the_sum
+
+print(sum_to(4))
+    </input>
+  </program>
+  <note>
+    <p>The names of the variables have been chosen to help readability.</p>
+  </note>
+  <p>More formally, here is the flow of execution for a <c>while</c> statement:</p>
+  <p>
+    <ol marker="1">
+      <li>
+        <p>Evaluate the condition, yielding <c>False</c> or <c>True</c>.</p>
+      </li>
+      <li>
+        <p>If the condition is <c>False</c>, exit the <c>while</c> statement and continue
+                    execution at the next statement.</p>
+      </li>
+      <li>
+        <p>If the condition is <c>True</c>, execute each of the statements in the body and
+                    then go back to step 1.</p>
+      </li>
+    </ol>
+  </p>
+  <p>The body consists of all of the statements below the header with the same indentation.</p>
+  <p>This type of flow is called a <term>loop</term> because the third step loops back around to the top. Notice that if the
+            condition is <c>False</c> the first time through the loop, the statements inside the loop are never executed.</p>
+  <p>The body of the loop should change the value of one or more variables so that eventually the condition becomes
+            <c>False</c> and the loop terminates. Otherwise the loop will repeat forever. This is called an <term>infinite loop</term>.
+            An endless source of amusement for computer scientists is the observation that the directions written on the back of
+            the shampoo bottle (lather, rinse, repeat) create an infinite loop.</p>
+  <p>In the case shown above, we can prove that the loop terminates because we know that the value of <c>max_val</c> is
+            finite, and we can see that the value of <c>next_val</c> increments each time through the loop, so eventually it will
+            have to exceed <c>max_val</c>. In other cases, it is not so easy to tell.</p>
+  <note>
+    <p>Introduction of the while statement causes us to think about the types of iteration we have seen. The <c>for</c>
+                statement will always iterate through a sequence of values like the list of names for the party or the list of
+                numbers created by <c>range</c>. Since we know that it will iterate once for each value in the collection, it is
+                often said that a <c>for</c> loop creates a <term>definite iteration</term> because we definitely know how many times we are
+                going to iterate.  On the other hand, the <c>while</c> statement is dependent on a condition that needs to evaluate
+                to <c>False</c> in order for the loop to terminate. Since we do not necessarily know when this will happen, it
+                creates what we call <term>indefinite iteration</term>. Indefinite iteration simply means that we don't know how many
+                times we will repeat but eventually the condition controlling the iteration will fail and the iteration will
+                stop. (Unless we have an infinite loop which is of course a problem)</p>
+  </note>
+  <p>What you will notice here is that the <c>while</c> loop is more work for you &#x2014; the programmer &#x2014; than the equivalent
+            <c>for</c> loop.  When using a <c>while</c> loop you have to control the loop variable yourself. You give it an initial
+            value, test for completion, and then make sure you change something in the body so that the loop terminates. That
+            also makes a while loop harder to read and understand than the equivalent for loop. So, while you <em>can</em> implement
+            definite iteration with a while loop, it's not a good idea to do that. Use a for loop whenever it will be known at
+            the beginning of the iteration process how many times the block of code needs to be executed.</p>
+  <p>
+    <term>Check your understanding</term>
+  </p>
+  -->
+  <!-- <exercise label="question14_2_1">
+    <statement>
+      <p>True or False: You can rewrite any for-loop as a while-loop.</p>
+    </statement>
+    <choices>
+      <choice correct="yes">
+        <statement>
+          <p>True</p>
+        </statement>
+        <feedback>
+          <p>Although the while loop uses a different syntax, it is just as powerful as a for-loop and often more flexible.</p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>False</p>
+        </statement>
+        <feedback>
+          <p>Often a for-loop is more natural and convenient for a task, but that same task can always be expressed using a while loop.</p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise> -->
+  <exercise label="question6_2_1">
+    <statement>
+      <p>The following code contains an infinite loop. Which is the best explanation for why the loop does not terminate?</p>
+      <program language="python">
+        <input>
+n = 10
+answer = 1
+while ( n &gt; 0 ):
+  answer = answer + n
+  n = n + 1
+print(answer)
+</input>
+      </program>
+    </statement>
+    <choices>
+      <choice correct="yes">
+        <statement>
+          <p>n starts at 10 and is incremented by 1 each time through the loop, so it will always be positive</p>
+        </statement>
+        <feedback>
+          <p>The loop will run as long as n is positive.  In this case, we can see that n will never become non-positive.</p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>answer starts at 1 and is incremented by n each time, so it will always be positive</p>
+        </statement>
+        <feedback>
+          <p>While it is true that answer will always be positive, answer is not considered in the loop condition.</p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>You cannot compare n to 0 in while loop.  You must compare it to another variable.</p>
+        </statement>
+        <feedback>
+          <p>It is perfectly valid to compare n to 0.  Though indirectly, this is what causes the infinite loop.</p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>In the while loop body, we must set n to False, and this code does not do that.</p>
+        </statement>
+        <feedback>
+          <p>The loop condition must become False for the loop to terminate, but n by itself is not the condition in this case.</p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise>
+  <!-- <exercise label="question14_2_3">
+    <statement>
+      <p>Which type of loop can be used to perform the following iteration: You choose a positive integer at random and then print the numbers from 1 up to and including the selected integer.</p>
+    </statement>
+    <choices>
+      <choice correct="yes">
+        <statement>
+          <p>a for-loop or a while-loop</p>
+        </statement>
+        <feedback>
+          <p>Although you do not know how many iterations you loop will run before the program starts running, once you have chosen your random integer, Python knows exactly how many iterations the loop will run, so either a for-loop or a while-loop will work.</p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>only a for-loop</p>
+        </statement>
+        <feedback>
+          <p>As you learned in section 7.2, a while-loop can always be used for anything a for-loop can be used for.</p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>only a while-loop</p>
+        </statement>
+        <feedback>
+          <p>Although you do not know how many iterations you loop will run before the program starts running, once you have chosen your random integer, Python knows exactly how many iterations the loop will run, so this is an example of definite iteration.</p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise> -->
+  <exercise label="ac6_2_2">
+    <statement>
+      <p>Write a while loop that is initialized at 0 and stops at 15. If the counter is an even number, add double its value to <c>total_score</c>. If the counter is an odd number, subtract half its value from <c>total_score</c>.</p>
+    </statement>
+    <program xml:id="ac14_2_2_editor" interactive="activecode" language="python">
+      <input>
+
+=====
+
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+  def testOne(self):
+     self.assertEqual(total_score, 80.0, "Testing that eve_nums has been assigned the correct elements")
+
+myTests().main()
+        </input>
+    </program>
+  </exercise>
+  <!-- <exercise label="ac14_2_3">
+    <statement>
+      <p>Below, we've provided a for loop that sums all the elements of <c>list1</c>. Write code that accomplishes the same task, but instead uses a while loop. Assign the accumulator variable to the name <c>accum</c>.</p>
+    </statement>
+    <program xml:id="ac14_2_3_editor" interactive="activecode" language="python">
+      <input>
+
+list1 = [8, 3, 4, 5, 6, 7, 9]
+
+tot = 0
+for elem in list1:
+    tot = tot + elem
+
+=====
+
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOne(self):
+      self.assertEqual(accum, 42, "Testing that accum has the correct value.")
+      self.assertIn('while', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+
+
+myTests().main()
+        </input>
+    </program>
+  </exercise> -->
+  <exercise label="ac14_2_4">
+    <statement>
+      <p>Write a function called <c>stop_at_one</c> that takes an integer as a parameter, and performes the following operations on it until the integer equals 1: If the number is odd, multiply by 3 and add 1. If the number is even, divide by two. The function should then return how many iterations it took to reach 1.</p>
+    </statement>
+    <program xml:id="ac14_2_4_editor" interactive="activecode" language="python">
+      <input>
+
+def stop_at_one(x: int) -&gt; int:
+
+
+
+=====
+
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOne(self):
+      self.assertEqual(stop_at_one(2), 1, "Testing the function stop_at_one on the input 2.")
+      self.assertEqual(stop_at_one(3), 7, "Testing the function stop_at_one on the input 3.")
+      self.assertEqual(stop_at_one(5), 5, "Testing the function stop_at_one on the input 5.")
+      self.assertEqual(stop_at_one(50), 24, "Testing the function stop_at_one on the input 50.")
+
+myTests().main()
+        </input>
+    </program>
+  </exercise>
+</section>

@@ -17,9 +17,9 @@
 
         <xi:include href="./Conditionals/toctree.ptx" />
 
-        <xi:include href="./Iteration/toctree.ptx" />
+        <xi:include href="./IterationWithWhileLoops/toctree.ptx" />
 
-        <xi:include href="./MoreAboutIteration/toctree.ptx" />
+        <xi:include href="./MoreIterationForLoops/toctree.ptx" />
 
         <xi:include href="./Sequences/toctree.ptx" />
 

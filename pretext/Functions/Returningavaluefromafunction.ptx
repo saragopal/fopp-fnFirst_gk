@@ -2,122 +2,102 @@
 <section xml:id="functions_returning-a-value-from-a-function">
   <title>Returning a value from a function</title>
 
-  <p>The functions we've used as examples thus far have not been all that useful: we enclosed <c>print()</c> functions within 
-  our own function, as a way to illustrate parameters, when we could have just used the <c>print()</c> functions on their own. And, the
-  functions we've defined so far don't do much to be useful to help solve a decomposed larger problem. One of the reasons that our illustrative
-  functions don't appear to be useful is because few of them have returned a value. In this section we will discuss how to create more useful functions that 
+  <p>The functions we've used as examples thus far have not been all that useful; Until now, we have included <c>print()</c> within 
+  our own function to show you that the function is doing something. One of the reasons that our illustrative
+  functions don't seem useful is that they don't <em>return</em> any information. In this section we will discuss how to create more useful functions that 
   produce useful data for our problem solving.</p>
 
-  <p>Functions that don't return a value are sometimes called <term>procedures</term>, <term>non-fruitful</term> or <term>void functions</term>. 
-  Notice how in the function header example below the function definition indicates the function returns <c>-> None</c>, that there is no data being processed, and that there is no <c>return</c> statement. <term>None</term> is a special Python value used to indicate no value at all.</p>
-  <note>
-  <alert>None</alert> is not the same as 0, False, or an empty string (<c>""</c>). It is its own data type (<c>NoneType</c>). Some other computer languages use the term <c>null</c>.
-  </note>
-  
-  <program xml:id="ac4_2_1" interactive="activecode" language="python">
+  <p>
+Examine the function <c>square()</c> below and the calls to it.
+  </p>
+  <p>
+<program xml:id="ac4_5_1" interactive="activecode" language="python">
     <input>
-      def hello() -&gt; None:
-          """This function says hello and greets you
-          but no value is returned."""
-          print("Hello")
-          print("Glad to meet you")
-    </input>
-  </program> 
-
-  <p>More usefully, a function can also be used to produce a value from from one or more parameters. </p>
-
-  <image source="Functions/Figures/function_call.gif" width="50%"
-    alt="gif of a box labeled function with three spaces on the top for input and a space on the bottom for output. Three arrows enter the top and are labeled as input or arguments. The function box shakes, and then one arrow leaves the bottom of the function box." />
-
-<p>You probably can appreciate how a built-in Python function like <c>= abs()</c> will find, and then return, the absolute
-value of a provided number. Or how <c>= input()</c> returns anything a user types on the keyboard as a string.</p>
-
-<p>These kinds of functions, ones that return values are sometimes called <term>fruitful functions</term> because they <em>produce</em> a result.</p>
- 
-  <image source="Functions/Figures/blackboxfun.png" width="50%" />
-
-  <p>How do we write our own fruitful function? Let's start by creating a very simple mathematical
-    function that we will call <c>square</c>. The square function will take one number as a
-    parameter and return the result of squaring that number. Here is the black-box diagram with the
-    Python code following.</p>
-
-  <image source="Functions/Figures/squarefun.png" width="50%" />
-
-  <program xml:id="ac4_5_1" interactive="activecode" language="python">
-    <input>
-      def square(an_integer: int) -&gt; int:
-          """With any integer, this function will produce its squared value."""
+      def square(an_integer):
           result = an_integer * an_integer
           return result
 
       the_integer = 10
       result = square(the_integer)
-      print(f"The result of {the_integer} squared is {result}.")
+      print("The result of", the_integer, "squared is", result)
       another_integer = 11
       result = square(another_integer)
-      print(f"The result of {another_integer} squared is {result}.")
+      print("The result of", another_integer, "squared is", result)
 
     </input>
   </program>
-
-  <p>The <term>return</term> statement is followed by an expression which is evaluated. Its result
+</p>
+<p>If our functions are going to generate and <em>return</em> information, then there are two things to notice &#8212;
+<ul>
+<li>On line 3 of the function definition, there is a <term>return</term> statement. The value that appears after the work <code>return</code> is passed back
+to where the function was called from, and the function is "finished. The <term>return</term> statement is followed by an expression which is evaluated. Its result
     is returned to the caller (the line of code that invoked the function) as the <q>fruit</q> of calling this function. 
-    Because the return
-    statement can contain any Python expression we could have avoided creating the <term>temporary
-    variable</term> <c>result</c> and simply used <c>return an_integer * an_integer</c>. Try modifying the square function
-    above to see that this works just the same. On the other hand, using <term>temporary variables</term>
+    </li>
+<li>On line 6 (and line 9) when the function is called, there is actually an <em>assignment statement</em>. Because the function <code>square()</code> returns
+a new value, the code <c>result =</c> captures the return value so that we can print it (or use it in additional calculations, etc). The fact that we <term>capture
+  the return value</term> is very important (See GK Golden Rule #4).</li>
+
+</ul>
+</p>
+<note><p>Because the return statement can contain any Python expression we could have avoided creating the <term>temporary
+    variable</term> <c>result</c> and simply used <c>return an_integer * an_integer</c>. On the other hand, using <term>temporary variables</term>
     like <c>result</c> in the function above makes debugging easier, especially when a function is a many step process. 
-    These temporary variables are
-    referred to as <term>local variables</term>. In general, programmers should not try to place a multiple step process into the 
-    <c>return</c> statement.</p>
-  
-  <p>Notice something important here: the name of the variable we pass as an argument does not have
-   to have anything to do with the name of the formal parameter &#x2014; <c>an_integer</c>.
-   You can see this very clearly in the Codelens: it doesn't matter what names the caller uses &#x2014; <c>the_integer</c> or 
-   <c>another_integer</c>). When <c>square</c> is executed, inside that function, its parameter, a local variable &#x2014; <c>an_integer</c>, 
-   is given the value that is passed, the <em>local temporary</em> variable &#x2014; <c>result</c> is determined, and finally, is the return value that the
-   function produces.</p>
-  <p>Return the previous CodeLens example and step through the code once again. This time make note of the <em>Frames</em> being displayed, the appearance 
-  (and disappearance of) those variables in those frames, and the values of the variables.</p>
+    These temporary variables are referred to as <term>local variables</term>. In general, programmers should not program a multiple step process into the 
+    <c>return</c> statement.</p></note>
 
-  <p>When we suggested earlier that functions could be <em>generalized</em>, this illustrates what we meant. A fruitful function 
-  should be coded to deal with any value of parameter(s), process things, and then to provide 
-  a value based on its parameter(s).
-  Thus, our <c>square</c> function can work <c>"""With any integer..."""</c>.</p>
+<p>Let us revisit <term>"The GK Golden Rules for Calling Functions"</term> with a focus on Rule #3 &#8212;</p>
+<p>
+  <ol>
+      <li>
+          (1) In order to use a function we have to call it.
+      </li>
+      <li>
+          (2) When we call a function, we always put a pair of parentheses after the name of the function.
+      </li>
+      <li>
+          (3) The type and number of values that belong in the parentheses in a function call (arguments) must match the 
+          rules for the function signature (parameters).
+      </li>
+      <li>
+          <term>(4) If the function returns a value, we must capture it into a variable with an assignment statement (or
+           use the value in some other way, like print it).</term>
+          </li>
+      
+  </ol>
+</p>
 
-  <p>It should also be apparent that using <em>self-documenting</em> variables names, like <c>the_integer</c> and 
+
+  <p>It should be apparent that using <em>self-documenting</em> variables names, like <c>the_integer</c> and 
   <c>another_integer</c>, make clearer what is being passed to the function and what variables are local to the function (<c>an_integer</c> 
   and <c>result</c>). And, using these kinds of self-documenting variable names makes the code easier to design, develop and debug.</p>
 
-  <p>There is one more aspect of fruitful functions. By default, all Python functions
-    return the special value <c>None</c> to indicate there is no value at all. This is not the same as <c>0</c>, <c>False</c>, 
-    nor an empty string <c>""</c>.</p>
+  <p><term> About the constant value None and its use</term></p>
+  <p>There is one more aspect of fruitful functions. By default, all Python functions return the special value <c>None</c> to indicate there 
+    is no value at all. This is not the same as <c>0</c>, <c>False</c>, nor an empty string <c>""</c>.</p>
 
   <note><p>A function will only return a non-None value if it includes an explicit return statement with a value in the function's body.</p>
   </note>
 
-  <p>Notice in the following how the <c>square</c> function does not contain a <c>return</c> statement.
-    As you step through this example, pay very close attention to the Return Value in
+  <p>Notice in the following how the <c>bad_square()</c> function does not contain a <c>return</c> statement.
+    As you step through this example, pay very close attention to the <term>return value </term>in
     the square function's frame. Then look at what is printed when the function is over.</p>
   <program xml:id="clens4_5_2" interactive="codelens" language="python">
     <input>
-      def square(an_integer: int) -&gt; None:
+      def bad_square(an_integer):
         y = an_integer * an_integer
         print(y) # Bad! This is confusing! Should use return instead!
 
       the_integer = 10
-      square_result = square(the_integer)
-      print(f"The result of {the_integer} squared is {square_result}.")
+      square_result = bad_square(the_integer)
+      print("The result of", the_integer, "squared is", square_result)
     </input>
   </program>
 
   <p>A problem with this function is that even though it prints the resulting squared value (line 3),
     that value will not be available to be subsequently displayable, accessed nor used after the function has been executed.
-    Instead, the value <c>None</c>
-    will be returned to the caller's scope. Since line 6 assigns the function's return value to <c>square_result</c>, 
+    Instead, the value <c>None</c> will be returned to the caller's scope. Since line 6 assigns the function's return value to <c>square_result</c>, 
     that variable will have <c>None</c> as its value and that is what will be printed in line 7.</p>
-  <p> Much more usefully one would code a fruitful function that 
-    return a value and assigns that value to a variables for later processing or display.</p>
+  <p> Much more usefully one would code a fruitful function that returns a value and assigns that value to a variables for later processing or display.</p>
 
   <p>Next, a return statement, once executed, immediately terminates execution of a function, even if it
     is not the last statement in the function. In the following code, when line 3 executes, the
@@ -126,7 +106,7 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
     there</q> and 10 never print out.</p>
   <program xml:id="ac4_5_2" interactive="activecode" language="python">
     <input>
-      def weird() -&gt; int:
+      def weird():
           print("here")
           return 5
           print("there")
@@ -139,10 +119,11 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
   <p>The fact that a return statement immediately ends execution of the code block inside a function is important to
     understand for writing complex programs. The following example algorithm uses a programming structure,
     <term>conditionals</term>, that we will cover later, but for now we will use the idea here to hint at what is possible.</p>
-    <p>Consider a circumstance where a student's grade has to be greater than or equal to 60% to use it as a prerequisite. A function to check this could be written as follows:</p>
+    <p>Consider a circumstance where a student's grade has to be greater than or equal to 60% to use it as a prerequisite. A function 
+      to check this could be written as follows:</p>
   <program language="python">
      <input>
-    def prerequisite_checker( grade: float ) -> bool:
+    def prerequisite_checker(grade) :
         """Checks if student meets prerequisite grade requirements"""
         if grade &lt; 60:
             return False
@@ -191,7 +172,9 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
       </li>
     </ol>
   </p>
+   -->
   <p>
+ 
     <term>Check your understanding</term>
   </p>
   <exercise label="question4_5_1">
@@ -256,7 +239,7 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
       <p>What will the following function return?</p>
       <program language="python">
         <input>
-          def add_em(x: int, y: int, z: int):
+          def add_em(x, y, z):
               print(x+y+z)
         </input>
       </program>
@@ -299,7 +282,7 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
       <p>What will the following code output?</p>
       <program language="python">
         <input>
-          def square(x: int) -&gt; int:
+          def square(x) :
               y = x * x
               return y
 
@@ -340,7 +323,7 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
       <p>What will the following code output?</p>
       <program language="python">
         <input>
-          def square(x: int) -&gt; int:
+          def square(x) :
               y = x * x
               return y
 
@@ -442,11 +425,11 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
       <p>Which will print out first, square, g, or a number?</p>
       <program language="python">
         <input>
-          def square(x: int) -&gt; int:
+          def square(x) :
               print("square")
               return x*x
 
-          def g(y: int) -&gt; int:
+          def g(y) :
               print("g")
               return y + 3
 
@@ -535,7 +518,7 @@ value of a provided number. Or how <c>= input()</c> returns anything a user type
   </exercise> -->
   <exercise label="ac4_5_4">
     <statement>
-      <p><term>8.</term> Write a function named <c>same</c> that takes a string as input, and simply
+      <p><term>8.</term> Write a function named <c>same()</c> that takes a string as input, and simply
         returns that string.</p>
     </statement>
     <program xml:id="ac4_5_4_editor" interactive="activecode" language="python">
